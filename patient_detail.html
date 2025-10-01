@@ -1,0 +1,88 @@
+{% extends "hauptseite.html" %}
+
+{% block title %}Patientendetails{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4 text-primary">Details des Patienten</h1>
+
+    <div class="card mb-4">
+        <div class="card-header bg-light">
+            <strong>Persönliche Informationen des Patienten</strong>
+        </div>
+        <div class="card-body">
+            <p><strong>ID:</strong> {{ patient.id }}</p>
+            <p><strong>Vorname:</strong> {{ patient.given }}</p>
+            <p><strong>Nachname:</strong> {{ patient.family }}</p>
+            <p><strong>Geschlecht:</strong> {{ patient.gender }}</p>
+            <p><strong>Geburtsdatum:</strong> {{ patient.birthDate }}</p>
+
+            {% if patient.telecom %}
+            <p><strong>Kontakt:</strong>
+                {% for contact in patient.telecom %}
+                {{ contact.system }}: {{ contact.value }}<br>
+                {% endfor %}
+            </p>
+            {% endif %}
+
+            {% if patient.address %}
+            <p><strong>Adresse:</strong>
+                {{ patient.address.line.0|default:"" }} {{ patient.address.city|default:"" }},
+                {{ patient.address.postalCode|default:"" }} {{ patient.address.country|default:"" }}
+            </p>
+            {% endif %}
+        </div>
+    </div>
+
+    <h3 class="mb-3">Zugehörige Ressourcen</h3>
+
+    {% if grouped_resources %}
+    <div class="accordion" id="ressourceAccordion">
+        <div class="accordion mt-3" id="resourceAccordion">
+            {% for type, resources in grouped_resources.items %}
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading-{{ forloop.counter }}">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapse-{{ forloop.counter }}" aria-expanded="false"
+                        aria-controls="collapse-{{ forloop.counter }}">
+                        {{ type }} ({{ resources|length }})
+                    </button>
+                </h2>
+                <div id="collapse-{{ forloop.counter }}" class="accordion-collapse collapse"
+                    aria-labelledby="heading-{{ forloop.counter }}" data-bs-parent="#resourceAccordion">
+                    <div class="accordion-body">
+                        {% for res in resources %}
+                        <div class="border-bottom pb-2 mb-3">
+                            <strong>ID:</strong> {{ res.id|default:"—" }}<br>
+                            <strong>Status:</strong> {{ res.status|default:"—" }}<br>
+                            <details>
+                                <summary><i class="fas fa-chevron-down me-1"></i>Details anzeigen</summary>
+                                <pre class="bg-light p-2 rounded"><code>{{ res|safe }}</code></pre>
+                            </details>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+    {% else %}
+    <div class="alert alert-warning">Keine Ressourcen mit diesem Patienten gefunden.</div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const mainContent = document.querySelector('.main-content');
+        if (mainContent) {
+            mainContent.style.display = 'block';
+            mainContent.style.opacity = '1';
+            console.log(" Anzeige von .main-content erzwungen");
+        }
+    });
+</script>
+{% endblock %}

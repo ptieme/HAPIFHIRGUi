@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}FHIR GUI{% endblock %}</title>
+    <link rel="icon" href="https://www.hl7.org/fhir/favicon.ico" type="image/x-icon">
+
+    <!-- CSS-Bibliotheken -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Eigenes CSS -->
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}?v=1.2">
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <!-- Erfolgreich verbunden Nachricht -->
+    {% if messages %}
+    <div id="messages" class="position-fixed top-0 start-50 translate-middle-x mt-3 z-3" style="z-index: 1050;">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} shadow rounded px-4" role="alert">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    <script>
+        setTimeout(() => {
+            const el = document.getElementById('messages');
+            if (el) {
+                el.style.opacity = '0';
+                setTimeout(() => el.style.display = 'none', 500);
+            }
+        }, 2000);
+    </script>
+    {% endif %}
+
+    <!-- Loader -->
+    <div class="loader" id="pageLoader">
+        <div class="loader-wrapper">
+            <div class="loader-content">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-3">Initialisierung...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hauptinhalt -->
+    <div class="main-content" style="display:none;">
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Session-Daten -->
+    {% if request.session.username and request.session.password and request.session.fhir_url %}
+    <script>
+        sessionStorage.setItem("username", "{{ request.session.username }}");
+        sessionStorage.setItem("password", "{{ request.session.password }}");
+        sessionStorage.setItem("fhir_url", "{{ request.session.fhir_url }}");
+    </script>
+    {% endif %}
+
+    <!-- JavaScript-Bibliotheken -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="{% static 'script/script.js' %}"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const loader = document.getElementById('pageLoader');
+            const mainContent = document.querySelector('.main-content');
+
+            // Loader ausblenden & Inhalt anzeigen
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                    if (mainContent) {
+                        mainContent.style.display = 'block';
+                        setTimeout(() => {
+                            mainContent.style.opacity = '1';
+                        }, 50);
+                    }
+                }, 400);
+            }, 300);
+
+            // AOS init
+            if (typeof AOS !== 'undefined') {
+                AOS.init({ duration: 800, once: true });
+            }
+
+            // URL aus sessionStorage in Feld schreiben
+            const storedUrl = sessionStorage.getItem("fhir_url");
+            if (storedUrl && document.getElementById("fhir-server-url")) {
+                document.getElementById("fhir-server-url").value = storedUrl;
+            }
+
+            // Verbindungstest
+            const url = sessionStorage.getItem("fhir_url");
+            const user = sessionStorage.getItem("username");
+            const pass = sessionStorage.getItem("password");
+            const badge = document.getElementById('connectionStatus');
+            const statusText = document.getElementById('statusText');
+
+            if (url && user && pass && badge && statusText) {
+                fetch(url + "/Patient", {
+                    method: "GET",
+                    headers: {
+                        "Authorization": "Basic " + btoa(user + ":" + pass),
+                        "Accept": "application/fhir+json"
+                    }
+                })
+                .then(resp => {
+                    if (resp.ok) {
+                        badge.classList.remove("bg-danger");
+                        badge.classList.add("bg-success");
+                        statusText.textContent = "Verbunden";
+                    } else {
+                        badge.classList.remove("bg-success");
+                        badge.classList.add("bg-danger");
+                        statusText.textContent = "Fehlgeschlagen";
+                    }
+                })
+                .catch(() => {
+                    badge.classList.remove("bg-success");
+                    badge.classList.add("bg-danger");
+                    statusText.textContent = "Fehlgeschlagen";
+                });
+            }
+
+            // Init FHIR_GUI Modul
+            if (typeof FHIR_GUI !== "undefined" && FHIR_GUI.init) {
+                FHIR_GUI.init();
+            }
+        });
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

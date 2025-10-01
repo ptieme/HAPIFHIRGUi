@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}HAPI FHIR GUI - Willkommen{% endblock %}
+
+{% block content %}
+
+<div class="container text-center my-5 py-5">
+  
+  <div class="row justify-content-center">
+
+    <div class="col-lg-8" data-aos="fade-up">
+
+      <h1 class="display-4 fw-bold mb-4">Willkommen bei FHIR GUI</h1>
+
+      <p class="lead mb-4">
+        Eine intuitive grafische Oberfläche für HAPI FHIR Server, entwickelt um die Arbeit mit FHIR-Ressourcen zu vereinfachen.
+      </p>
+
+      <a href="{% url 'new_query' %}" class="btn btn-primary btn-lg">
+        <i class="fas fa-circle-plus me-2"></i> Neue Abfrage erstellen
+      </a>
+      <a href="{% url 'saved_queries' %}" class="btn btn-primary btn-lg">
+        <i class="fas fa-star me-2"></i> Gespeicherte Abfragen
+      </a>      
+      <!--
+        Call-to-Action Button, der zur URL "new_query" führt.
+        FontAwesome Icon für Plus-Zeichen mit Abstand (me-2 = margin-end).
+      -->
+
+    </div>
+  </div>
+
+  <input type="hidden" id="fhir-server-url" value="">
+
+</div>
+
+{% endblock %}

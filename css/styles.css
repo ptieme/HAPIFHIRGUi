@@ -1,0 +1,106 @@
+
+/* box für generierte Abfrage-URL */
+.url-display-box {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 0.25rem; 
+    padding: 0.5rem 0.75rem; 
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    font-size: 0.85rem;
+    overflow-x: auto;
+    white-space: nowrap; 
+    margin: 0.5rem 0;
+}
+/* Vollbild-Ladeanzeige bei Seitenstart */
+
+.loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.95); 
+    transition: opacity 0.3s ease-out; /
+}
+/* Innenbereich des Loaders */
+
+.loader-content {
+    text-align: center;
+    max-width: 90%; 
+    padding: 2rem;
+    background-color: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1); 
+}
+
+/* Fortschrittsbalken innerhalb des Loaders */
+.loader-content .progress {
+    width: 100%;
+    max-width: 20rem; 
+    margin: 0 auto 1.5rem;
+    height: 0.5rem;
+}
+
+
+.loader-content .spinner-border {
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 1.5rem;
+    color: #0d6efd; 
+}
+
+/* Spinner im Ladebereich */
+.loader-content p {
+    font-size: 1.1rem;
+    margin-top: 1rem;
+    color: #495057;
+}
+
+/*  Hauptinhaltsbereich der Seite (zunächst ausgeblendet)  */
+.main-content {
+    opacity: 0; 
+    transition: opacity 0.3s ease-in; 
+    display: none; 
+}
+/*  Sichtbar gemachter Inhaltsbereich */
+.main-content.show {
+    display: block;
+    opacity: 1;
+}
+
+
+/*  Slide-in-Effekt für Alerts */
+.alert.position-absolute {
+    animation: slideIn 0.3s forwards;
+}
+ /*  Animationsregel: Slide-In von oben mit Transparenz.
+    Wird z. B. bei Fehlermeldungen verwendet, die eingeblendet werden. */
+@keyframes slideIn {
+    from { transform: translateY(-20px); opacity: 0; } /* Start: leicht nach oben versetzt und unsichtbar */
+    to { transform: translateY(0); opacity: 1; }    /* Ende: an Ort und Stelle und voll sichtbar */
+}
+
+
+/* Dynamisch angezeigte Ressourcenlist */
+
+.resource-list {
+    max-height: 300px;
+    overflow-y: auto;
+    position: absolute;
+    z-index: 1000;
+    width: 100%;
+    display: none;
+}/* 
+Zeige Ressourcenvorschläge bei Fokussierung oder Hove */
+
+.search-input:focus + .input-group-append + .resource-list,
+.resource-list:hover {
+    display: block;
+}
+/* Aktionen der Abfrage sichtbar machen */
+#query-actions {
+    display: flex !important;
+}

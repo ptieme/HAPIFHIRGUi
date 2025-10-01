@@ -1,0 +1,72 @@
+{% extends "hauptseite.html" %}
+{% block title %}
+HAPI FHIR GUI - Hilfe
+{% endblock %}
+
+{% block welcome_section %}
+
+{% endblock %}
+
+{% block special_section %}
+
+{% endblock %}
+
+{% block content %}
+<main>
+    <!-- Hauptbereich für den Seiteninhalt -->
+    <div class="card shadow-sm">
+        <!-- Bootstrap-Karte mit Schatten für visuelle Hervorhebung -->
+        
+        <div class="card-header bg-white">
+            <!-- Kopfzeile der Karte -->
+            <h2>
+                <i class="fas fa-question-circle me-2"></i>
+                <!-- Icon für Hilfe mit rechtem Abstand -->
+                Hilfe
+            </h2>
+        </div>
+
+        <div class="card-body">
+            <!-- Inhalt der Karte -->
+
+            <div class="accordion" id="helpAccordion">
+                <!-- Bootstrap Accordion für strukturierte Hilfe -->
+
+                <div class="accordion-item">
+                    <!-- Einzelnes Akkordeon-Element -->
+
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#help1" aria-expanded="true" aria-controls="help1">
+                            <!--
+                                Button zum Ein-/Ausklappen des Akkordeon-Panels.
+                                aria-Attribute verbessern Barrierefreiheit.
+                            -->
+                            Wie erstelle ich eine Abfrage?
+                        </button>
+                    </h2>
+
+                    <div id="help1" class="accordion-collapse collapse show" data-bs-parent="#helpAccordion">
+                        <!--
+                            Inhalt des Panels, beim Laden geöffnet (show).
+                            data-bs-parent sorgt dafür, dass nur ein Panel gleichzeitig geöffnet ist.
+                        -->
+                        <div class="accordion-body">
+                            <!-- Schritt-für-Schritt-Anleitung -->
+                            <ul>
+                                <li>Konfigurieren Sie zuerst die URL Ihres FHIR-Servers.</li>
+                                <li>Wählen Sie eine FHIR-Ressource.</li>
+                                <li>Fügen Sie Filter mit WHERE, AND, OR hinzu.</li>
+                                <li>Führen Sie die Abfrage aus.</li>
+                                <li>Exportieren Sie die Ergebnisse im JSON/CSV-Format.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</main>
+{% endblock %}
